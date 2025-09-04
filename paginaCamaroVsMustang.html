@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camaro ZL1 vs Mustang Shelby GT500 | Comparativa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --chevy-blue: #0065b1;
+            --ford-red: #c41e3a;
+            --dark-bg: #1a1a1a;
+            --light-text: #f8f8f8;
+            --gray-bg: #2a2a2a;
+            --accent-gold: #d4af37;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.7)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23222"/><path d="M0 0L100 100" stroke="%23333" stroke-width="2"/><path d="M100 0L0 100" stroke="%23333" stroke-width="2"/></svg>');
+            padding: 30px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, var(--chevy-blue), transparent);
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        .header-overlay:nth-child(2) {
+            left: 50%;
+            background: linear-gradient(to left, var(--ford-red), transparent);
+        }
+        
+        h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Introducción */
+        .intro {
+            padding: 70px 0;
+            text-align: center;
+            background-color: var(--gray-bg);
+            position: relative;
+        }
+        
+        .intro p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+        
+        /* Comparación visual */
+        .comparison-visual {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 70px 0;
+        }
+        
+        .car-card {
+            flex: 1;
+            min-width: 300px;
+            background: var(--gray-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        
+        .car-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+        }
+        
+        .camaro {
+            border-top: 5px solid var(--chevy-blue);
+        }
+        
+        .mustang {
+            border-top: 5px solid var(--ford-red);
+        }
+        
+        .car-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            background: linear-gradient(45deg, #333, #555);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .car-image::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0,101,181,0.3), rgba(196,30,58,0.3));
+            opacity: 0.4;
+        }
+        
+        .car-content {
+            padding: 25px;
+        }
+        
+        .car-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .camaro .car-title::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--chevy-blue);
+        }
+        
+        .mustang .car-title::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--ford-red);
+        }
+        
+        /* Especificaciones */
+        .specs {
+            margin: 70px 0;
+        }
+        
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--accent-gold);
+        }
+        
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .spec-card {
+            background: var(--gray-bg);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .spec-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .spec-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+        }
+        
+        .spec-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 15px 0;
+            font-family: 'Oswald', sans-serif;
+        }
+        
+        .camaro-spec {
+            color: var(--chevy-blue);
+        }
+        
+        .mustang-spec {
+            color: var(--ford-red);
+        }
+        
+        /* Tabla comparativa */
+        .table-container {
+            overflow-x: auto;
+            margin: 50px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--gray-bg);
+            border-radius: 10px;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            padding: 18px;
+            text-align: left;
+            border-bottom: 1px solid #444;
+        }
+        
+        .comparison-table th {
+            background-color: #333;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .camaro-row {
+            border-left: 5px solid var(--chevy-blue);
+        }
+        
+        .mustang-row {
+            border-left: 5px solid var(--ford-red);
+        }
+        
+        /* Conclusión */
+        .conclusion {
+            background: var(--gray-bg);
+            padding: 50px;
+            border-radius: 10px;
+            margin: 70px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .conclusion::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--chevy-blue), var(--accent-gold), var(--ford-red));
+        }
+        
+        .conclusion h2 {
+            margin-bottom: 25px;
+            text-align: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.2rem;
+        }
+        
+        .verdict {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 50px;
+        }
+        
+        .verdict-card {
+            flex: 1;
+            min-width: 280px;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .verdict-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .verdict-card h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            font-family: 'Oswald', sans-serif;
+        }
+        
+        .verdict-camaro {
+            background: rgba(0, 101, 181, 0.15);
+            border: 2px solid var(--chevy-blue);
+        }
+        
+        .verdict-mustang {
+            background: rgba(196, 30, 58, 0.15);
+            border: 2px solid var(--ford-red);
+        }
+        
+        .verdict-list {
+            list-style: none;
+        }
+        
+        .verdict-list li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            text-align: left;
+        }
+        
+        .verdict-list li::before {
+            content: "•";
+            color: var(--accent-gold);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+        }
+        
+        .final-verdict {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid var(--accent-gold);
+            border-right: 4px solid var(--accent-gold);
+            border-radius: 8px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            background: #111;
+            margin-top: 80px;
+            position: relative;
+        }
+        
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--chevy-blue), var(--accent-gold), var(--ford-red));
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-bottom {
+            padding-top: 25px;
+            border-top: 1px solid #333;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .car-title {
+                font-size: 1.7rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .spec-value {
+                font-size: 1.7rem;
+            }
+            
+            .comparison-table th, .comparison-table td {
+                padding: 12px;
+            }
+            
+            .conclusion {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .car-card {
+                min-width: 100%;
+            }
+            
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .verdict-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-overlay"></div>
+        <div class="header-overlay"></div>
+        <div class="container">
+            <h1>Camaro ZL1 vs Mustang Shelby GT500</h1>
+            <p class="subtitle">La batalla definitiva por la supremacía de los muscle cars americanos</p>
+        </div>
+    </header>
+    
+    <section class="intro">
+        <div class="container">
+            <p>Dos leyendas del automovilismo americano se enfrentan en una comparativa sin concesiones. 
+               Por un lado, el Chevrolet Camaro ZL1, con su actitud agresiva y motor supercargado. 
+               Por el otro, el Ford Mustang Shelby GT500, una bestia con herencia racing. 
+               ¿Cuál merece la corona? Analizamos a fondo estos dos colosos.</p>
+        </div>
+    </section>
+    
+    <section class="container comparison-visual">
+        <div class="car-card camaro">
+            <div class="car-image">
+                <img src=https://hips.hearstapps.com/es.h-cdn.co/cades/contenidos/47760/2018-chevrolet-camaro-zl1-1le-104-1.jpg alt="Camaro ZL1" style="width:100%;height:100%;object-fit:cover;">
+                <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:white;font-size:24px;background:linear-gradient(45deg, #00264d, #004080)">
+                    <i class="fas fa-car" style="font-size: 64px; opacity: 0.7;"></i>
+                </div>
+            </div>
+            <div class="car-content">
+                <h2 class="car-title">Chevrolet Camaro ZL1</h2>
+                <p>El Camaro ZL1 2023 está impulsado por un motor V8 LT4 supercargado de 6.2L que produce 650 caballos de fuerza y 650 lb-pie de torque. Incluye un sistema de gestión de pista y aerodinámica mejorada.</p>
+                <p>Con su transmisión manual de 6 velocidades o automática de 10 velocidades, el ZL1 ofrece una experiencia de conducción visceral y conectada con la carretera.</p>
+            </div>
+        </div>
+        
+        <div class="car-card mustang">
+            <div class="car-image">
+                <img src=https://hips.hearstapps.com/hmg-prod/images/2022-ford-mustang-shelby-gt500-02-1636734552.jpg?crop=0.998xw:0.790xh;0,0.127xh&resize=1200:* alt="Mustang Shellby" style="width:100%;height:100%;object-fit:cover;">
+                <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:white;font-size:24px;background:linear-gradient(45deg, #4d0019, #80002a)">
+                    <i class="fas fa-horse-head" style="font-size: 64px; opacity: 0.7;"></i>
+                </div>
+            </div>
+            <div class="car-content">
+                <h2 class="car-title">Ford Mustang Shelby GT500</h2>
+                <p>El Shelby GT500 está equipado con un motor V8 supercargado "Predator" de 5.2L que genera 760 caballos de fuerza y 625 lb-pie de torque. Cuenta con una transmisión Tremec de doble embrague de 7 velocidades.</p>
+                <p>Con su mayor potencia y tecnología avanzada, el GT500 es el Mustang más potente jamás producido por Ford.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="container specs">
+        <h2 class="section-title">Especificaciones Técnicas</h2>
+        <div class="specs-grid">
+            <div class="spec-card">
+                <div class="spec-icon"><i class="fas fa-cogs"></i></div>
+                <h3>Motor</h3>
+                <p class="spec-value camaro-spec">V8 6.2L Supercargado</p>
+                <p class="spec-value mustang-spec">V8 5.2L Supercargado</p>
+            </div>
+            
+            <div class="spec-card">
+                <div class="spec-icon"><i class="fas fa-fire"></i></div>
+                <h3>Potencia</h3>
+                <p class="spec-value camaro-spec">650 HP</p>
+                <p class="spec-value mustang-spec">760 HP</p>
+            </div>
+            
+            <div class="spec-card">
+                <div class="spec-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Torque</h3>
+                <p class="spec-value camaro-spec">650 lb-pie</p>
+                <p class="spec-value mustang-spec">625 lb-pie</p>
+            </div>
+            
+            <div class="spec-card">
+                <div class="spec-icon"><i class="fas fa-tachometer-alt"></i></div>
+                <h3>0-100 km/h</h3>
+                <p class="spec-value camaro-spec">3.5 segundos</p>
+                <p class="spec-value mustang-spec">3.3 segundos</p>
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <table class="comparison-table">
+                <tr>
+                    <th>Característica</th>
+                    <th>Camaro ZL1</th>
+                    <th>Shelby GT500</th>
+                </tr>
+                <tr class="camaro-row">
+                    <td>Transmisión</td>
+                    <td>Manual de 6 velocidades o automática de 10 velocidades</td>
+                    <td>Doble embrague de 7 velocidades</td>
+                </tr>
+                <tr class="mustang-row">
+                    <td>Frenos</td>
+                    <td>Brembo de 6 pistones delanteros, 4 pistones traseros</td>
+                    <td>Brembo de 6 pistones delanteros, 4 pistones traseros</td>
+                </tr>
+                <tr class="camaro-row">
+                    <td>Peso</td>
+                    <td>1,700 kg</td>
+                    <td>1,800 kg</td>
+                </tr>
+                <tr class="mustang-row">
+                    <td>Suspensión</td>
+                    <td>Suspensión Magnética Ride Control</td>
+                    <td>Suspensión deportiva con amortiguadores adaptativos</td>
+                </tr>
+                <tr class="camaro-row">
+                    <td>Precio base</td>
+                    <td>$65,000 USD</td>
+                    <td>$73,000 USD</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+    
+    <section class="container conclusion">
+        <h2>Veredicto: ¿Cuál es Mejor?</h2>
+        <p>Ambos vehículos representan lo mejor de la industria automotriz americana, pero cada uno tiene sus fortalezas particulares. La elección entre estos dos colosos depende en gran medida de las preferencias personales y el uso que se le planee dar.</p>
+        
+        <div class="verdict">
+            <div class="verdict-card verdict-camaro">
+                <h3>Ventajas del Camaro ZL1</h3>
+                <ul class="verdict-list">
+                    <li>Manejo más ágil y preciso en curvas</li>
+                    <li>Mejor relación precio-rendimiento</li>
+                    <li>Interior más orientado al conductor</li>
+                    <li>Opciones de transmisión más variadas</li>
+                    <li>Mejor distribución de peso</li>
+                </ul>
+            </div>
+            
+            <div class="verdict-card verdict-mustang">
+                <h3>Ventajas del Shelby GT500</h3>
+                <ul class="verdict-list">
+                    <li>Mayor potencia bruta (110 HP más)</li>
+                    <li>Aceleración más explosiva</li>
+                    <li>Transmisión de doble embrague más rápida</li>
+                    <li>Estética más agresiva y reconocible</li>
+                    <li>Mayor valor de reventa</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="final-verdict">
+            <p><strong>Conclusión final:</strong> El Shelby GT500 lleva ventaja en potencia bruta y aceleración, pero el Camaro ZL1 ofrece un manejo más refinado y una experiencia de conducción más envolvente. Para pistas con muchas curvas, el ZL1 podría tener ventaja, mientras que en rectas el GT500 es imbatible. La elección final depende de prioridades: potencia cruda vs. equilibrio y precisión.</p>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>entra al enlace</h3>
+                    <p>https://www.youtube.com/watch?v=Aq5WXmQQooo&list=RDAq5WXmQQooo&start_radio=1</p>
+                </div>
+                <div class="footer-section">
+                    <h3>ExamenXDD apruebemé :(</h3>
+                    <p>Joshua Cartagena Arze</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Examen de segunda instancia</p>
+                <p>XD</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
